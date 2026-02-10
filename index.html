@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Canara Engineering College | Smart Helpdesk</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="top-header">
+    <div class="header-container">
+
+        <!-- LEFT -->
+        <div class="header-left">
+            <img src="{{ url_for('static', filename='images/canara_logo.png') }}" class="logo">
+
+            <div class="college-info">
+                <h1>CANARA ENGINEERING COLLEGE</h1>
+                <p>
+                    Autonomous under VTU, Belagavi | AICTE Approved<br>
+                    NBA & NAAC ‘A’ Grade | Managed by Canara High School Association
+                </p>
+            </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="header-right">
+            <div>📞 8792727001 / 8904737001</div>
+            <div>✉ canarait@gmail.com</div>
+            <div class="cet-box">CET CODE: E123</div>
+        </div>
+
+    </div>
+</header>
+
+<!-- ================= NAV ================= -->
+<nav class="navbar">
+    <a href="#chatbot">Helpdesk</a>
+    <a href="#important">Important Query</a>
+    <a href="#location">Location</a>
+</nav>
+
+<!-- ================= CHATBOT (HERO) ================= -->
+<section class="chat-section" id="chatbot">
+    <h2>🎓 Smart College Helpdesk</h2>
+
+    <form method="post">
+        <input type="text" name="message" placeholder="Ask your question..." required>
+        <button type="submit">Ask</button>
+    </form>
+
+    {% if user_message %}
+        <div class="user-msg"><strong>You:</strong> {{ user_message }}</div>
+    {% endif %}
+
+    {% if response %}
+        <div class="bot-msg"><strong>Helpdesk:</strong> {{ response }}</div>
+    {% endif %}
+</section>
+
+<!-- ================= IMPORTANT QUERY ================= -->
+<section class="important-section" id="important">
+    <h2>📨 Submit an Important Query</h2>
+
+    <form method="post" action="/submit-query">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="text" name="subject" placeholder="Subject" required>
+        <textarea name="message" placeholder="Describe your query..." required></textarea>
+        <button type="submit">Submit Query</button>
+    </form>
+
+    {% if query_status %}
+        <div class="success-msg">{{ query_status }}</div>
+    {% endif %}
+</section>
+
+<!-- ================= LOCATION ================= -->
+<section class="location-section" id="location">
+    <h2>📍 College Location</h2>
+
+    <iframe
+        src="https://www.google.com/maps?q=Canara+Engineering+College+Benjanapadavu&output=embed"
+        allowfullscreen=""
+        loading="lazy">
+    </iframe>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    © Canara Engineering College | Smart Helpdesk System
+</footer>
+
+</body>
+</html>
